@@ -1,6 +1,6 @@
 /* فتّاك | FATAK — service worker */
 const CACHE = "fatak-v1";
-const CORE = ["./", "./index.html", "./manifest.json", "./assets/icon-192.png", "./assets/icon-512.png"];
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
