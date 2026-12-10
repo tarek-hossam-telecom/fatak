@@ -544,114 +544,32 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .foot b { color: var(--gold); font-weight: 700; letter-spacing: 0.06em; }
 
 .credit {
+  direction: ltr;
   max-width: 520px;
-  margin: 20px auto 0; padding-top: 18px;
-  border-top: 1px solid rgba(242, 178, 26, 0.16);
-  display: flex; flex-direction: column; align-items: center;
-}
-.credit__by {
-  font-size: 8.5px; font-weight: 600;
-  letter-spacing: 0.32em; text-transform: uppercase;
-  color: rgba(255, 246, 228, 0.52);
-  padding-inline-start: 0.32em;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 228, 0.5);
+  line-height: 1.7;
 }
 .credit__name {
-  display: inline-flex; align-items: center; justify-content: center;
-  margin-top: 4px;
-  padding: 2px 14px 5px;
-  border-radius: 999px;
-  border: 1px solid rgba(242, 178, 26, 0.24);
-  background: rgba(242, 178, 26, 0.05);
-  text-decoration: none;
-  transition: border-color 0.25s, background 0.25s, transform 0.25s var(--spring);
-}
-.credit__name span {
-  font-family: "GreatVibes", "Baloo", cursive;
-  font-size: clamp(17px, 4.6vw, 22px);
-  line-height: 1.2;
   color: var(--gold-2);
-  padding-inline-end: 0.06em;
-}
-@supports (-webkit-background-clip: text) {
-  .credit__name span {
-    background: linear-gradient(180deg, #ffeab0 0%, #f2b21a 52%, #c8890c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
 .credit__name:hover,
 .credit__name:focus-visible {
-  border-color: rgba(242, 178, 26, 0.55);
-  background: rgba(242, 178, 26, 0.1);
-  transform: translateY(-1px);
+  color: #ffe9a8;
+  text-decoration-color: rgba(242, 178, 26, 0.75);
 }
-.credit__name:active { transform: scale(0.985); }
-.credit__name:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.credit__name:focus-visible { outline: 1px dotted rgba(242, 178, 26, 0.7); outline-offset: 3px; }
 
-/* ---------- ظهور تدريجي ---------- */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--out), transform 0.6s var(--out); }
-.reveal.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero__mark { animation: none; }
-  .marquee__track { animation: none; }
-  html { scroll-behavior: auto; }
-  .reviews { overflow-x: auto; scrollbar-width: none; }
-  .reviews::-webkit-scrollbar { display: none; }
-  .reviews__track { animation: none; }
-}
-
-/* ---------- بار التثبيت ---------- */
-.installbar {
-  position: fixed; z-index: 70;
-  inset: auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;
-  display: flex; align-items: center; gap: 11px;
-  padding: 10px 11px;
-  border-radius: 17px;
-  background: rgba(34, 2, 5, 0.95);
-  border: 1px solid rgba(242, 178, 26, 0.34);
-  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.9);
-  color: var(--cream);
-  transform: translateY(150%);
-  transition: transform 0.45s var(--spring);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.installbar.is-in { transform: none; }
-.installbar__mark { width: 38px; height: 38px; border-radius: 11px; flex: 0 0 auto; }
-.installbar__txt { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.25; }
-.installbar__txt b { display: block; font-size: 13.5px; color: var(--gold-2); }
-.installbar__btn {
-  flex: 0 0 auto; padding: 9px 15px; border-radius: 12px;
-  background: linear-gradient(180deg, var(--gold-2), var(--gold));
-  color: #3d060b; font-weight: 800; font-size: 13px;
-}
-.installbar__close {
-  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgba(255, 246, 228, 0.1);
-  color: rgba(255, 246, 228, 0.7); font-size: 15px; line-height: 1;
-}
-
-.iossheet {
-  position: fixed; z-index: 80; inset: 0;
-  display: grid; place-items: end center;
-  background: rgba(10, 1, 2, 0.6);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  padding: 12px;
-}
-.iossheet[hidden] { display: none; }
-.iossheet__card {
-  width: 100%; max-width: 460px;
-  background: var(--paper); color: var(--ink);
-  border-radius: 20px; padding: 18px 18px 16px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
-}
-.iossheet__card h3 { font-size: 17px; color: var(--maroon); }
-.iossheet__card ol { margin: 12px 0 0; padding-inline-start: 20px; font-size: 13.5px; line-height: 1.7; color: rgba(37, 6, 10, 0.78); }
-.iossheet__card .btn { margin-top: 16px; width: 100%; }
 .btn--dark { background: var(--maroon); color: var(--cream); }
 
 /* ---------- كلام الناس ---------- */
@@ -814,7 +732,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   الأسعار كما هي في منيو المطعم.
   <div class="credit">
     <span class="credit__by">Designed &amp; developed by</span>
-    <a class="credit__name" href="https://wa.me/201555380638" target="_blank" rel="noopener" aria-label="Tarek Hossam — تواصل على واتساب"><span>Tarek Hossam</span></a>
+    <a class="credit__name" href="https://wa.me/201555380638" target="_blank" rel="noopener" aria-label="Tarek Hossam — تواصل على واتساب">Tarek Hossam</a>
   </div>
 </footer>
 
