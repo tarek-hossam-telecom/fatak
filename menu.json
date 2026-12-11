@@ -11,7 +11,6 @@
     {
      "id": "smash-1",
      "name": "كاندي اونيون سماش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -31,7 +30,6 @@
     {
      "id": "smash-2",
      "name": "ماستر سماش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -51,7 +49,6 @@
     {
      "id": "smash-3",
      "name": "مشروميا",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -71,7 +68,6 @@
     {
      "id": "smash-4",
      "name": "بيكون سماش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -91,7 +87,6 @@
     {
      "id": "smash-5",
      "name": "بيكون مشروم رانش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -111,7 +106,6 @@
     {
      "id": "smash-6",
      "name": "دايناميت سماش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -144,7 +138,6 @@
     {
      "id": "chicken-1",
      "name": "تشيكن كلاسيك",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -160,7 +153,6 @@
     {
      "id": "chicken-2",
      "name": "كرانشي",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -176,7 +168,6 @@
     {
      "id": "chicken-3",
      "name": "تشيكن رانش",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -192,7 +183,6 @@
     {
      "id": "chicken-4",
      "name": "دايناميت تشيكن",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -208,7 +198,6 @@
     {
      "id": "chicken-5",
      "name": "سوير كرانشي",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -224,7 +213,6 @@
     {
      "id": "chicken-6",
      "name": "بانج بانج",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -240,7 +228,6 @@
     {
      "id": "chicken-7",
      "name": "تيكس ميكس",
-     "image": "",
      "sizes": [
       {
        "label": "سنجل",
@@ -268,42 +255,36 @@
     {
      "id": "fries-1",
      "name": "نومال فرايز",
-     "image": "",
      "price": 35,
      "soldOut": false
     },
     {
      "id": "fries-2",
      "name": "تشيزي فرايز",
-     "image": "",
      "price": 75,
      "soldOut": false
     },
     {
      "id": "fries-3",
      "name": "تشيلي فرايز",
-     "image": "",
      "price": 85,
      "soldOut": false
     },
     {
      "id": "fries-4",
      "name": "بيكون فرايز",
-     "image": "",
      "price": 110,
      "soldOut": false
     },
     {
      "id": "fries-5",
      "name": "تشيكن فرايز",
-     "image": "",
      "price": 125,
      "soldOut": false
     },
     {
      "id": "fries-6",
      "name": "اوفر لود فرايز",
-     "image": "",
      "price": 130,
      "soldOut": false
     }
@@ -318,77 +299,66 @@
     {
      "id": "extras-1",
      "name": "صوص تكساس",
-     "image": "",
      "price": 30,
      "soldOut": false
     },
     {
      "id": "extras-2",
      "name": "صوص شيلي سويت",
-     "image": "",
      "price": 30,
      "soldOut": false
     },
     {
      "id": "extras-3",
      "name": "صوص شيدر",
-     "image": "",
      "price": 30,
      "soldOut": false
     },
     {
      "id": "extras-4",
      "name": "صوص رانش",
-     "image": "",
      "price": 35,
      "soldOut": false
     },
     {
      "id": "extras-5",
      "name": "صوص دايناميت",
-     "image": "",
      "price": 40,
      "soldOut": false
     },
     {
      "id": "extras-6",
      "name": "حلقات البصل",
-     "image": "",
      "price": 50,
      "soldOut": false
     },
     {
      "id": "extras-7",
      "name": "موتزريلا ستيك",
-     "image": "",
      "price": 50,
      "soldOut": false
     },
     {
      "id": "extras-8",
      "name": "إضافة مشروم",
-     "image": "",
      "price": 50,
      "soldOut": false
     },
     {
      "id": "extras-9",
      "name": "إضافة بيف بيكون",
-     "image": "",
      "price": 35,
      "soldOut": false
     },
     {
      "id": "extras-10",
      "name": "إضافة رومي مدخن",
-     "image": "",
      "price": 30,
      "soldOut": false
     },
     {
      "id": "extras-11",
      "name": "إضافة هاليبينو",
-     "image": "",
      "price": 15,
      "soldOut": false
     }
@@ -403,14 +373,12 @@
     {
      "id": "drinks-1",
      "name": "مياه معدنية",
-     "image": "",
      "price": 10,
      "soldOut": false
     },
     {
      "id": "drinks-2",
      "name": "Big Cola",
-     "image": "",
      "price": 20,
      "soldOut": false
     }
