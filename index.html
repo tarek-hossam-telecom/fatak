@@ -1050,7 +1050,7 @@ window.SHOP_ORDER = {
   site: "fatak", name: "فتّاك", nameEn: "FATAK", prefix: "FT",
   currency: "جنيه", whatsapp: "201557578686", phone: "01557578686",
   askAddress: true, search: true, menu: "#menu",
-  itemContainer: ".menu-grid, .tiles, .offers", accent: "#d4a017",
+  itemContainer: ".menu-grid, .tiles, .offers", accent: "#d4a017", thumbs: true,
   nameSelector: ".mcard__name", priceSelector: ".prices, .tile b",
   soldOut: [],
   facts: (function () { var f = {}; FACTS.forEach(function (x) { f[x.key] = x; }); return f; })()
@@ -1193,7 +1193,7 @@ window.SHOP_ORDER = {
     s.items.forEach(function (it, idx) {
       if (s.kind === "tiles") {
         var tile = el('<div class="tile reveal">' + it.n + " <b>" + it.p + "</b></div>");
-        tile.setAttribute("data-order", JSON.stringify({ id: s.id + "-" + idx, name: it.n, price: it.p }));
+        tile.setAttribute("data-order", JSON.stringify({ id: s.id + "-" + idx, name: it.n, price: it.p, out: !!it.out }));
         box.appendChild(tile);
         return;
       }
@@ -1215,6 +1215,7 @@ window.SHOP_ORDER = {
       } else {
         od.price = it.p;
       }
+      if (it.out) od.out = true;
       card.setAttribute("data-order", JSON.stringify(od));
       box.appendChild(card);
     });
@@ -1439,15 +1440,20 @@ window.SHOP_ORDER = {
     });
   }
 
-  function boot() {
+  function renderMenu() {
     var main = doc.getElementById("menu");
-    if (main) {
-      main.appendChild(buildOffers());
-      SECTIONS.forEach(function (s) { main.appendChild(buildSection(s)); });
-      var g = buildGallery();
-      if (g) main.appendChild(g);
-      main.appendChild(buildReviews());
-    }
+    if (!main) return;
+    main.innerHTML = "";
+    main.appendChild(buildOffers());
+    SECTIONS.forEach(function (s) { main.appendChild(buildSection(s)); });
+    var g = buildGallery();
+    if (g) main.appendChild(g);
+    main.appendChild(buildReviews());
+    window.__rebuildMenu = renderMenu;
+  }
+
+  function boot() {
+    renderMenu();
     renderFacts();
     buildRail();
     initReveals();
@@ -1456,6 +1462,33 @@ window.SHOP_ORDER = {
     initTap();
     initSW();
   }
+
+
+/* المنيو نفسه في menu.json — بنغذّي بيه نفس دالة الرسم اللي فوق. */
+window.SHOP_MENU = {
+  src: "menu.json",
+  apply: function (data) {
+    SECTIONS = (data.sections || []).map(function (sec) {
+      var labels = sec.labels;
+      if (!labels) {
+        (sec.items || []).some(function (it) { if (it.sizes && it.sizes.length) { labels = it.sizes.map(function (z) { return z.label; }); return true; } return false; });
+      }
+      var kind = sec.kind || (labels ? "tiers" : "solo");
+      return {
+        id: sec.id, title: sec.title, eyebrow: sec.en || "", note: sec.note || "",
+        kind: kind, labels: labels,
+        items: (sec.items || []).map(function (it) {
+          var o = { n: it.name, out: !!it.soldOut };
+          if (it.sizes && it.sizes.length) o.p = it.sizes.map(function (z) { return z.price; });
+          else o.p = it.price;
+          if (it.image) o.img = it.image;
+          return o;
+        })
+      };
+    });
+    if (window.__rebuildMenu) window.__rebuildMenu();
+  }
+};
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -2051,6 +2084,54 @@ window.SHOP_ORDER = {
 })();
 
 window.SHOP_INSTALL={site:"fatak"};
+/*!
+ * menu.js — the menu lives in menu.json; this renders it with the site's own markup.
+ * Config: window.SHOP_MENU = { src, target, render(data, esc) }.
+ * If the file cannot be read the page says so and keeps the phone reachable.
+ */
+(function () {
+  "use strict";
+  var CFG = window.SHOP_MENU;
+  if (!CFG || (!CFG.apply && (!CFG.target || !CFG.render))) return;
+  var doc = document;
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function count(data) {
+    var n = 0;
+    (data.sections || []).forEach(function (s) { n += (s.items || []).length; });
+    return n;
+  }
+  function fail(host) {
+    if (!host) return;
+    host.innerHTML = '<div class="menu-fail"><p>المنيو مش راضي يحمّل دلوقتي.</p>' +
+      '<p class="menu-fail__s">جرّب تحديث الصفحة، أو اطلب على التليفون.</p>' +
+      '<button type="button" class="menu-fail__b">حدّث الصفحة</button></div>';
+    var b = host.querySelector(".menu-fail__b");
+    if (b) b.addEventListener("click", function () { location.reload(); });
+  }
+  function load() {
+    var host = doc.querySelector(CFG.target);
+    fetch(CFG.src + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        if (CFG.apply) {
+          CFG.apply(data);
+        } else {
+          if (!host) return;
+          host.innerHTML = CFG.render(data, esc);
+        }
+        doc.documentElement.setAttribute("data-menu-items", String(count(data)));
+        window.dispatchEvent(new CustomEvent("shop:menu", { detail: data }));
+      })
+      .catch(function () { fail(host); });
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", load);
+  else load();
+})();
+
 /*!
  * install.js — one install control for the four menu sites.
  * Drops from the top of the screen, and never comes back once the app is
