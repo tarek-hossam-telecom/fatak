@@ -666,7 +666,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .tile b{min-width:3.2em;display:inline-block;text-align:start;font-variant-numeric:tabular-nums}
 
 /* ---------- زرار التثبيت القديم مخفي، الشريط الجديد فوق ---------- */
-.installbar,.iossheet{display:none!important}
 
 /* order.css — نظام الطلب الموحّد · Tarek Hossam
    Neutral on purpose: it takes its accent from --oo-accent, set per site. */
@@ -1291,71 +1290,7 @@ window.SHOP_ORDER = {
     items.forEach(function (i) { io.observe(i); });
   }
 
-  function initInstall() {
-    var bar = doc.getElementById("installBar");
-    var btn = doc.getElementById("installBtn");
-    var closeBtn = doc.getElementById("installClose");
-    var sheet = doc.getElementById("iosSheet");
-    if (!bar || !btn) return;
-
-    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-      window.navigator.standalone === true;
-    var FLAG = "fatak-app-installed";
-    var stored = false;
-    try { stored = localStorage.getItem(FLAG) === "1"; } catch (e) {}
-    if (standalone) { try { localStorage.setItem(FLAG, "1"); } catch (e) {} }
-    if (standalone || stored) { bar.hidden = true; if (sheet) sheet.hidden = true; return; }
-
-    var ua = navigator.userAgent || "";
-    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    var deferred = null, ready = false, dismissed = false;
-
-    function maybeShow() {
-      if (!ready || dismissed || !bar.hidden) return;
-      if ((window.pageYOffset || 0) < 300) return;
-      bar.hidden = false;
-      requestAnimationFrame(function () { bar.classList.add("is-in"); });
-    }
-    function hide() {
-      bar.classList.remove("is-in");
-      window.setTimeout(function () { if (!bar.classList.contains("is-in")) bar.hidden = true; }, 450);
-    }
-
-    window.addEventListener("beforeinstallprompt", function (e) {
-      e.preventDefault(); deferred = e; ready = true; maybeShow();
-    });
-    window.addEventListener("appinstalled", function () {
-      deferred = null; ready = false;
-      try { localStorage.setItem(FLAG, "1"); } catch (e) {}
-      hide();
-      if (sheet) sheet.hidden = true;
-    });
-    window.addEventListener("scroll", maybeShow, { passive: true });
-    if (isIOS) { ready = true; maybeShow(); }
-
-    if (sheet) {
-      sheet.addEventListener("click", function (e) {
-        if (e.target.closest("[data-close]") || e.target === sheet) sheet.hidden = true;
-      });
-      doc.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !sheet.hidden) sheet.hidden = true;
-      });
-    }
-    if (closeBtn) closeBtn.addEventListener("click", function () { dismissed = true; hide(); });
-    btn.addEventListener("click", function () {
-      if (deferred && deferred.prompt) {
-        deferred.prompt();
-        deferred.userChoice.then(function (res) {
-          if (res && res.outcome === "accepted") hide();
-          deferred = null;
-        }).catch(function () { deferred = null; });
-        return;
-      }
-      if (sheet) sheet.hidden = false;
-    });
-  }
-
-  function initTap() {
+function initTap() {
     doc.addEventListener("pointerdown", function (e) {
       var t = e.target.closest(".btn, .pill, .tile, .vrow--link");
       if (!t) return;
