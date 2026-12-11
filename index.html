@@ -878,6 +878,14 @@ html.oo-lock .oo-toast { bottom: auto; top: calc(10px + env(safe-area-inset-top,
 /* keep the fixed footer / install bar from covering the last row */
 main, #menuBody, .menu__body { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 
+/* ---------------------------------------------------- optional dish photo */
+[data-order].oo-item > .oo-thumb {
+  flex: 0 0 52px; width: 52px; height: 52px; border-radius: 11px; overflow: hidden;
+  background: rgba(127, 127, 127, .12); display: flex; align-items: center; justify-content: center;
+}
+[data-order].oo-item > .oo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-order].oo-item > .oo-thumb.oo-thumb--none { background: transparent; }
+
 /* install.css — the shared install bar. Slides down from the top. */
 .shop-install {
   position: fixed; inset-inline: 0; top: 0; z-index: 9800;
@@ -1868,6 +1876,25 @@ window.SHOP_MENU = {
           if (pr.querySelectorAll("span,b").length >= 2) pr.classList.add("oo-price--multi");
         }
       }
+      if (CFG.thumbs) {
+        var th = el.querySelector(".oo-thumb");
+        if (d.image) {
+          if (!th) {
+            th = doc.createElement("span");
+            th.className = "oo-thumb";
+            th.setAttribute("aria-hidden", "true");
+            var im = doc.createElement("img");
+            im.src = d.image; im.alt = ""; im.loading = "lazy";
+            th.appendChild(im);
+            el.insertBefore(th, el.firstChild);
+          }
+        } else if (!th) {
+          th = doc.createElement("span");
+          th.className = "oo-thumb oo-thumb--none";
+          th.setAttribute("aria-hidden", "true");
+          el.insertBefore(th, el.firstChild);
+        }
+      }
       if (!el.hasAttribute("tabindex")) {
         el.setAttribute("tabindex", "0");
         el.setAttribute("role", "button");
@@ -2078,6 +2105,16 @@ window.SHOP_MENU = {
     // second pass for menus built after this script ran
     setTimeout(function () { scan(); if (ui.searchApply) ui.searchApply(); }, 600);
   }
+
+  // the menu can be re-rendered from menu.json after boot; put search and thumbs back
+  window.addEventListener("shop:menu", function () {
+    if (CFG.search && !doc.querySelector(".oo-search__i")) {
+      var old = doc.querySelector(".oo-search");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      buildSearch();
+    }
+    scan();
+  });
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
