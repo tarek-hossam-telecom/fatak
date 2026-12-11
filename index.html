@@ -1419,6 +1419,15 @@ window.SHOP_MENU = {
   else boot();
 })();
 
+/* ------------------------------------------------ service worker */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+})();
+
 /*!
  * order.js — نظام الطلب الموحّد · Tarek Hossam
  * Shared order mechanism for static menu sites. No backend, no libraries.
