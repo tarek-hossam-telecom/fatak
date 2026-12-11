@@ -1,0 +1,421 @@
+{
+ "site": "fatak",
+ "currency": "جنيه",
+ "sections": [
+  {
+   "id": "smash",
+   "title": "سماش برجر",
+   "en": "Smash Burger",
+   "kind": "tiers",
+   "items": [
+    {
+     "id": "smash-1",
+     "name": "كاندي اونيون سماش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 135
+      },
+      {
+       "label": "دبل",
+       "price": 185
+      },
+      {
+       "label": "تريل",
+       "price": 235
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "smash-2",
+     "name": "ماستر سماش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 135
+      },
+      {
+       "label": "دبل",
+       "price": 185
+      },
+      {
+       "label": "تريل",
+       "price": 235
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "smash-3",
+     "name": "مشروميا",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 175
+      },
+      {
+       "label": "دبل",
+       "price": 225
+      },
+      {
+       "label": "تريل",
+       "price": 275
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "smash-4",
+     "name": "بيكون سماش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 175
+      },
+      {
+       "label": "دبل",
+       "price": 235
+      },
+      {
+       "label": "تريل",
+       "price": 295
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "smash-5",
+     "name": "بيكون مشروم رانش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 200
+      },
+      {
+       "label": "دبل",
+       "price": 260
+      },
+      {
+       "label": "تريل",
+       "price": 320
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "smash-6",
+     "name": "دايناميت سماش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 150
+      },
+      {
+       "label": "دبل",
+       "price": 200
+      },
+      {
+       "label": "تريل",
+       "price": 250
+      }
+     ],
+     "soldOut": false
+    }
+   ],
+   "labels": [
+    "سنجل",
+    "دبل",
+    "تريل"
+   ]
+  },
+  {
+   "id": "chicken",
+   "title": "فرايد تشيكن ساندويتش",
+   "en": "Fried Chicken",
+   "kind": "tiers",
+   "items": [
+    {
+     "id": "chicken-1",
+     "name": "تشيكن كلاسيك",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 165
+      },
+      {
+       "label": "دبل",
+       "price": 240
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-2",
+     "name": "كرانشي",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 175
+      },
+      {
+       "label": "دبل",
+       "price": 250
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-3",
+     "name": "تشيكن رانش",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 180
+      },
+      {
+       "label": "دبل",
+       "price": 260
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-4",
+     "name": "دايناميت تشيكن",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 185
+      },
+      {
+       "label": "دبل",
+       "price": 265
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-5",
+     "name": "سوير كرانشي",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 190
+      },
+      {
+       "label": "دبل",
+       "price": 270
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-6",
+     "name": "بانج بانج",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 200
+      },
+      {
+       "label": "دبل",
+       "price": 285
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-7",
+     "name": "تيكس ميكس",
+     "image": "",
+     "sizes": [
+      {
+       "label": "سنجل",
+       "price": 250
+      },
+      {
+       "label": "دبل",
+       "price": 325
+      }
+     ],
+     "soldOut": false
+    }
+   ],
+   "labels": [
+    "سنجل",
+    "دبل"
+   ]
+  },
+  {
+   "id": "fries",
+   "title": "فرايز",
+   "en": "Fries",
+   "kind": "solo",
+   "items": [
+    {
+     "id": "fries-1",
+     "name": "نومال فرايز",
+     "image": "",
+     "price": 35,
+     "soldOut": false
+    },
+    {
+     "id": "fries-2",
+     "name": "تشيزي فرايز",
+     "image": "",
+     "price": 75,
+     "soldOut": false
+    },
+    {
+     "id": "fries-3",
+     "name": "تشيلي فرايز",
+     "image": "",
+     "price": 85,
+     "soldOut": false
+    },
+    {
+     "id": "fries-4",
+     "name": "بيكون فرايز",
+     "image": "",
+     "price": 110,
+     "soldOut": false
+    },
+    {
+     "id": "fries-5",
+     "name": "تشيكن فرايز",
+     "image": "",
+     "price": 125,
+     "soldOut": false
+    },
+    {
+     "id": "fries-6",
+     "name": "اوفر لود فرايز",
+     "image": "",
+     "price": 130,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "title": "صوصات و إضافات",
+   "en": "Sauces & Extras",
+   "kind": "tiles",
+   "items": [
+    {
+     "id": "extras-1",
+     "name": "صوص تكساس",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "extras-2",
+     "name": "صوص شيلي سويت",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "extras-3",
+     "name": "صوص شيدر",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "extras-4",
+     "name": "صوص رانش",
+     "image": "",
+     "price": 35,
+     "soldOut": false
+    },
+    {
+     "id": "extras-5",
+     "name": "صوص دايناميت",
+     "image": "",
+     "price": 40,
+     "soldOut": false
+    },
+    {
+     "id": "extras-6",
+     "name": "حلقات البصل",
+     "image": "",
+     "price": 50,
+     "soldOut": false
+    },
+    {
+     "id": "extras-7",
+     "name": "موتزريلا ستيك",
+     "image": "",
+     "price": 50,
+     "soldOut": false
+    },
+    {
+     "id": "extras-8",
+     "name": "إضافة مشروم",
+     "image": "",
+     "price": 50,
+     "soldOut": false
+    },
+    {
+     "id": "extras-9",
+     "name": "إضافة بيف بيكون",
+     "image": "",
+     "price": 35,
+     "soldOut": false
+    },
+    {
+     "id": "extras-10",
+     "name": "إضافة رومي مدخن",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "extras-11",
+     "name": "إضافة هاليبينو",
+     "image": "",
+     "price": 15,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "title": "مشروبات",
+   "en": "Drinks",
+   "kind": "tiles",
+   "items": [
+    {
+     "id": "drinks-1",
+     "name": "مياه معدنية",
+     "image": "",
+     "price": 10,
+     "soldOut": false
+    },
+    {
+     "id": "drinks-2",
+     "name": "Big Cola",
+     "image": "",
+     "price": 20,
+     "soldOut": false
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-11T00:00:00Z"
+}
