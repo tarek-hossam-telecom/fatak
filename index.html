@@ -659,6 +659,13 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .vcall{display:grid;gap:8px}
 .kicker .fact__tag{margin-inline-start:6px}
 
+/* ---------- عمود سعر واحد على كل صف ---------- */
+.mcard__body{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.mcard__body .oo-name{flex:1;min-width:0}
+.mcard__body .oo-price{flex:0 0 auto;width:5.4em;text-align:start;font-variant-numeric:tabular-nums}
+.mcard__body .oo-price.oo-price--multi{display:grid;grid-template-columns:auto auto;column-gap:5px;justify-content:start}
+.tile b{min-width:3.2em;display:inline-block;text-align:start;font-variant-numeric:tabular-nums}
+
 /* order.css — نظام الطلب الموحّد · Tarek Hossam
    Neutral on purpose: it takes its accent from --oo-accent, set per site. */
 .oo-root {
@@ -851,6 +858,20 @@ html.oo-lock .oo-toast { bottom: auto; top: calc(10px + env(safe-area-inset-top,
 .oo-pagefacts .oo-fact__l { color: inherit; opacity: .7; }
 .oo-pagefacts .oo-fact__v { color: #d4a017; }
 
+/* ------------------------------------------------- aligned price column */
+[data-order].oo-item { display: flex; align-items: center; gap: 10px; }
+[data-order].oo-item > .oo-name { flex: 1 1 auto; min-width: 0; }
+[data-order].oo-item > .oo-price {
+  flex: 0 0 auto; width: 5.4em; text-align: start; white-space: nowrap;
+  font-variant-numeric: tabular-nums; justify-self: end;
+}
+[data-order].oo-item > .oo-plus { flex: 0 0 22px; margin: 0; }
+[data-order].oo-item.oo-out > .oo-badge { flex: 0 0 auto; margin: 0; }
+[data-order].oo-item .oo-price > * { white-space: nowrap; }
+/* two-price rows (kilo/half) stack in the same column instead of widening it */
+[data-order].oo-item > .oo-price.oo-price--multi { display: grid; grid-template-columns: auto auto; column-gap: 5px; row-gap: 1px; justify-content: start; width: 5.4em; }
+[data-order].oo-item > .oo-price.oo-price--multi em { font-style: normal; font-size: 10px; opacity: .7; align-self: center; }
+
 </style>
 </head>
 <body>
@@ -991,6 +1012,7 @@ window.SHOP_ORDER = {
   currency: "جنيه", whatsapp: "201557578686", phone: "01557578686",
   askAddress: true, search: true, menu: "#menu",
   itemContainer: ".menu-grid, .tiles, .offers", accent: "#d4a017",
+  nameSelector: ".mcard__name", priceSelector: ".prices, .tile b",
   soldOut: [],
   facts: (function () { var f = {}; FACTS.forEach(function (x) { f[x.key] = x; }); return f; })()
 };
@@ -1762,6 +1784,17 @@ window.SHOP_ORDER = {
         plus.setAttribute("aria-hidden", "true");
         plus.textContent = "+";
         el.appendChild(plus);
+      }
+      if (CFG.nameSelector) {
+        var nm = el.querySelector(CFG.nameSelector);
+        if (nm) nm.classList.add("oo-name");
+      }
+      if (CFG.priceSelector) {
+        var pr = el.querySelector(CFG.priceSelector);
+        if (pr) {
+          pr.classList.add("oo-price");
+          if (pr.querySelectorAll("span,b").length >= 2) pr.classList.add("oo-price--multi");
+        }
       }
       if (!el.hasAttribute("tabindex")) {
         el.setAttribute("tabindex", "0");
