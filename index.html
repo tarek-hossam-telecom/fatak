@@ -6,6 +6,12 @@
 <title>فتّاك | FATAK — منيو سماش برجر و فرايد تشيكن في ميامي الإسكندرية</title>
 <meta name="description" content="منيو فتّاك كامل: سماش برجر، فرايد تشيكن ساندويتش، فرايز، صوصات و إضافات، مشروبات، و عروض كومبو. ميامي، الإسكندرية، مفتوح ٢٤ ساعة.">
 <meta name="theme-color" content="#3a0509">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فتّاك">
+<meta name="application-name" content="فتّاك">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="فتّاك | FATAK — طعم على هواك">
@@ -877,6 +883,39 @@ main, #menuBody, .menu__body { padding-bottom: calc(150px + env(safe-area-inset-
 }
 [data-order].oo-item > .oo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 [data-order].oo-item > .oo-thumb.oo-thumb--none { background: transparent; }
+
+/* install.css — the shared install bar. Slides down from the top. */
+.shop-install {
+  position: fixed; inset-inline: 0; top: 0; z-index: 9800;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-top, 0px));
+  background: #111; color: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  transform: translateY(-110%); transition: transform .26s ease;
+  font-family: inherit; font-size: 14px;
+}
+.shop-install.is-on { transform: none; }
+@media (prefers-reduced-motion: reduce) { .shop-install { transition: none; } }
+.shop-install__i { font-size: 18px; opacity: .9; }
+.shop-install__t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.shop-install__t b { font-size: 13.5px; font-weight: 800; }
+.shop-install__t small { font-size: 11.5px; opacity: .72; }
+.shop-install__go {
+  margin-inline-start: auto; padding: 8px 14px; border: 0; border-radius: 999px;
+  background: #d4a017; color: #23180a; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.shop-install__x { border: 0; background: transparent; color: #fff; font-size: 15px; padding: 6px; cursor: pointer; opacity: .8; }
+.shop-sheet {
+  position: fixed; inset: 0; z-index: 9900; display: flex; align-items: flex-end;
+  background: rgba(0, 0, 0, .55);
+}
+.shop-sheet__c {
+  width: 100%; background: #fff; color: #111; border-radius: 18px 18px 0 0;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.shop-sheet__c h3 { margin: 0 0 10px; font-size: 17px; }
+.shop-sheet__c ol { margin: 0 0 14px; padding-inline-start: 18px; font-size: 14px; line-height: 1.9; }
+.shop-sheet__ok { width: 100%; padding: 13px; border: 0; border-radius: 14px; background: #111; color: #fff; font: inherit; font-weight: 800; }
 
 </style>
 </head>
@@ -1987,6 +2026,86 @@ window.SHOP_MENU = {
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+
+window.SHOP_INSTALL={site:"fatak"};
+/*!
+ * install.js — one install control for the four menu sites.
+ * Drops from the top of the screen, and never comes back once the app is
+ * installed or the visitor closes it.
+ */
+(function () {
+  "use strict";
+  var CFG = window.SHOP_INSTALL || {};
+  var KEY = "install-off:" + (CFG.site || location.pathname);
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function standalone() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.matchMedia("(display-mode: minimal-ui)").matches ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  if (standalone() || get() === "off") return;
+
+  var deferred = null, bar = null, sheet = null, shown = false;
+
+  function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+  function build() {
+    bar = el('<div class="shop-install" role="region" aria-label="تثبيت الموقع">' +
+      '<span class="shop-install__i">⤓</span>' +
+      '<span class="shop-install__t"><b>ثبّت المنيو على شاشتك</b><small>يفتح في ثانية، ويشتغل من غير نت</small></span>' +
+      '<button type="button" class="shop-install__go">تثبيت</button>' +
+      '<button type="button" class="shop-install__x" aria-label="إغلاق">✕</button></div>');
+    document.body.appendChild(bar);
+    bar.querySelector(".shop-install__go").addEventListener("click", act);
+    bar.querySelector(".shop-install__x").addEventListener("click", function () { hide(true); });
+  }
+  function show() {
+    if (!bar) build();
+    if (shown) return;
+    shown = true;
+    requestAnimationFrame(function () { bar.classList.add("is-on"); });
+  }
+  function hide(forever) {
+    if (forever) set("off");
+    if (!bar) return;
+    bar.classList.remove("is-on");
+    var b = bar; bar = null; shown = false;
+    setTimeout(function () { if (b && b.parentNode) b.parentNode.removeChild(b); }, 300);
+  }
+  function steps() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    return ios
+      ? ["افتح الصفحة في سفاري.", "دوس على زرار المشاركة (المربع اللي فيه سهم لفوق).", "اختار «إضافة إلى الشاشة الرئيسية».", "دوس «إضافة»."]
+      : ["افتح قائمة المتصفح (⋮).", "اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."];
+  }
+  function act() {
+    if (deferred) {
+      var d = deferred; deferred = null;
+      d.prompt();
+      if (d.userChoice && d.userChoice.then) d.userChoice.then(function (c) { hide(c.outcome === "accepted"); });
+      return;
+    }
+    if (sheet) return;
+    sheet = el('<div class="shop-sheet" role="dialog" aria-modal="true">' +
+      '<div class="shop-sheet__c"><h3>تثبيت المنيو</h3><ol></ol>' +
+      '<button type="button" class="shop-sheet__ok">تمام</button></div></div>');
+    var ol = sheet.querySelector("ol");
+    steps().forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+    document.body.appendChild(sheet);
+    sheet.querySelector(".shop-sheet__ok").addEventListener("click", function () {
+      if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
+      sheet = null; hide(true);
+    });
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) { sheet.parentNode.removeChild(sheet); sheet = null; } });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; show(); });
+  window.addEventListener("appinstalled", function () { set("off"); hide(false); });
+  setTimeout(show, CFG.delay || 2200);
 })();
 
 /*!
